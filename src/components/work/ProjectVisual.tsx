@@ -5,11 +5,24 @@ export function ProjectVisual({ project, className }: { project: Project; classN
 
   if (project.image) {
     return (
-      <div className={className} style={{ background: `linear-gradient(155deg, ${accent}22, transparent 60%), var(--surface)` }}>
+      <div
+        className={`${className} relative`}
+        style={{
+          background: `linear-gradient(155deg, ${accent}22, transparent 60%), var(--surface)`,
+          boxShadow: `0 16px 40px -20px rgba(0,0,0,0.6)`,
+        }}
+      >
         <img
           src={project.image}
           alt={`${project.title} project preview`}
-          className="h-full w-full object-cover"
+          loading="lazy"
+          decoding="async"
+          className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+        />
+        <div
+          className="pointer-events-none absolute inset-0"
+          style={{ background: `linear-gradient(180deg, transparent 62%, rgba(0,0,0,0.16) 100%)` }}
+          aria-hidden="true"
         />
       </div>
     );

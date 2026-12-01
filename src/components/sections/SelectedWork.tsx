@@ -14,7 +14,7 @@ export function SelectedWork() {
           <SectionHeading
             eyebrow="Selected work"
             title="Real projects, built end to end."
-            description="A handful of the frontend projects I've shipped, from a live news reader to marketing and dashboard builds."
+            description="A handful of the frontend projects I've shipped — including three full-stack Next.js apps: Auditly, DuePing and PixelTrace — alongside React apps, dashboards and marketing builds."
           />
           <Reveal>
             <Link
@@ -27,7 +27,7 @@ export function SelectedWork() {
           </Reveal>
         </div>
 
-        <div className="mt-14">
+        <div className="mt-14 grid gap-8">
           {featuredProjects.map((project, i) => (
             <FeaturedProjectCard key={project.id} project={project} index={i} />
           ))}

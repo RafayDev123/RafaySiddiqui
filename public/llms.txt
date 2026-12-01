@@ -1,0 +1,41 @@
+# Rafay Siddiqui — Frontend & Web Developer in Hyderabad, Pakistan
+
+> Rafay Siddiqui is a frontend and web developer in Hyderabad, Pakistan, building responsive websites and web apps with React, Next.js, and TypeScript. He works as a Frontend Developer at Sidz Solution and is available for freelance work.
+
+- Portfolio: https://rafaysiddiqui.vercel.app/
+- Work: https://rafaysiddiqui.vercel.app/work
+- GitHub: https://github.com/RafayDev123/
+- LinkedIn: https://www.linkedin.com/in/muhmmadrafay/
+- Email: rafaysiddiqui713@gmail.com
+
+## Services
+
+- Website design & development
+- Figma-to-code implementation
+- React / Next.js interfaces
+- AI-assisted development, chatbots and AI-powered tools
+
+## Technologies
+
+React, Next.js, TypeScript, JavaScript, Tailwind CSS, Bootstrap, Material UI, GSAP, Firebase, Supabase, REST APIs, PostgreSQL, Drizzle ORM.
+
+## Recent projects
+
+- Auditly — Website Audit AI: https://rafaysiddiqui.vercel.app/work/webaudit
+  - Live: https://web-auditly.vercel.app/
+  - Source: https://github.com/RafayDev123/webaudit
+  - Full-stack SaaS that audits public websites with deterministic scores, evidence-backed findings, technology detection and AI-assisted explanations. Next.js, React, TypeScript, Tailwind CSS, PostgreSQL, Drizzle ORM.
+- DuePing: https://rafaysiddiqui.vercel.app/work/dueping
+  - Live: https://dueping-kohl.vercel.app/
+  - Source: https://github.com/RafayDev123/DuePing
+  - Invoice management, payment tracking and respectful reminder automation for freelancers, agencies and small businesses. Next.js, React, TypeScript, Tailwind CSS, PostgreSQL, Drizzle ORM.
+- PixelTrace: https://rafaysiddiqui.vercel.app/work/pixeltrace
+  - Live: https://pixeltrace.vercel.app/
+  - Source: https://github.com/RafayDev123/PixelTrace
+  - Image intelligence and metadata analyser for EXIF, IPTC, XMP and ICC metadata, with forensic indicators, SHA-256 fingerprints and duplicate detection. Next.js, React, TypeScript, Tailwind CSS, PostgreSQL, Drizzle ORM.
+
+## FAQ
+
+- Who is Rafay Siddiqui? A frontend and web developer in Hyderabad, Pakistan.
+- What does he build? Responsive websites and web apps with React, Next.js, and TypeScript.
+- Is he available for freelance work? Yes.

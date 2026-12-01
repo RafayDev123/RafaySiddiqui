@@ -77,11 +77,11 @@ export function Hero() {
     <section
       ref={rootRef}
       id="home"
-      className="relative flex min-h-[92vh] items-center overflow-hidden border-b border-[var(--border)]"
+      className="relative flex min-h-[88svh] items-center overflow-hidden border-b border-[var(--border)]"
       aria-label="Introduction"
     >
       <div
-        className="bg-grid pointer-events-none absolute inset-0 opacity-60"
+        className="bg-grid pointer-events-none absolute inset-0 opacity-40"
         aria-hidden="true"
       />
       <div
@@ -98,7 +98,7 @@ export function Hero() {
         aria-hidden="true"
       />
 
-      <Container className="relative py-28 text-center sm:py-32">
+      <Container className="relative py-20 text-center sm:py-28">
         <div
           data-hero-reveal
           className="mb-8 flex items-center justify-center gap-2.5"
@@ -114,10 +114,10 @@ export function Hero() {
 
         <h1
           data-hero-reveal
-          className="text-balance mx-auto max-w-4xl font-display text-[clamp(2.4rem,7vw,5.2rem)] font-medium leading-[1.03] text-[var(--text)]"
+          className="text-balance mx-auto max-w-3xl font-display text-[clamp(2.4rem,7vw,5.2rem)] font-medium leading-[1.03] text-[var(--text)]"
         >
-          Frontend &amp; web developer turning designs into{" "}
-          <span className="text-[var(--accent)]">real, working products.</span>
+          Frontend developer building{" "}
+          <span className="text-[var(--accent)]">real products.</span>
         </h1>
 
         <p

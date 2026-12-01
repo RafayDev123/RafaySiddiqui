@@ -8,7 +8,7 @@ export function FeaturedProjectCard({ project, index }: { project: Project; inde
   const reversed = index % 2 === 1;
 
   return (
-    <Reveal className="group border-t border-[var(--border)] py-12 first:border-t-0 first:pt-0 sm:py-16">
+    <Reveal className="group rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-[0_16px_40px_-28px_rgba(0,0,0,0.7)] transition-all duration-500 hover:-translate-y-1 hover:border-[var(--border-strong)] hover:shadow-[0_24px_50px_-30px_rgba(0,0,0,0.85)] sm:p-7">
       <Link
         to={`/work/${project.slug}`}
         data-cursor="hover"
@@ -17,7 +17,7 @@ export function FeaturedProjectCard({ project, index }: { project: Project; inde
         <div className={reversed ? "lg:order-2" : ""}>
           <ProjectVisual
             project={project}
-            className="aspect-[4/3] w-full overflow-hidden rounded-xl border border-[var(--border)] transition-transform duration-500 ease-out group-hover:-translate-y-1 sm:aspect-[16/10]"
+            className="aspect-[4/3] w-full overflow-hidden rounded-2xl border border-[var(--border)] transition-transform duration-500 ease-out sm:aspect-[16/10]"
           />
         </div>
 
@@ -41,9 +41,21 @@ export function FeaturedProjectCard({ project, index }: { project: Project; inde
               </li>
             ))}
           </ul>
-          <span className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-[var(--text)]">
-            View case study
-            <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden />
+          <span className="mt-6 inline-flex flex-wrap items-center gap-3 text-sm font-medium text-[var(--text)]">
+            <span className="inline-flex items-center gap-2 rounded-full bg-[var(--text)] px-4 py-2 text-[13px] text-[var(--bg)] transition-colors group-hover:bg-[var(--accent)] group-hover:text-white">
+              View case study
+              <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden />
+            </span>
+            {project.liveUrl && (
+              <span className="rounded-full border border-[var(--border-strong)] px-3 py-1.5 font-mono text-[11px] text-[var(--text-muted)]">
+                Live demo
+              </span>
+            )}
+            {project.githubUrl && (
+              <span className="rounded-full border border-[var(--border-strong)] px-3 py-1.5 font-mono text-[11px] text-[var(--text-muted)]">
+                GitHub
+              </span>
+            )}
           </span>
         </div>
       </Link>

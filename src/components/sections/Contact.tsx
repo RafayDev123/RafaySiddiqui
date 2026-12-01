@@ -563,9 +563,9 @@ export function Contact() {
                 href={siteConfig.social.email}
                 className="group flex items-center gap-3 rounded-lg border border-[var(--border)] px-4 py-3.5 text-sm text-[var(--text)] transition-colors hover:border-[var(--accent)]"
               >
-                <Mail className="h-4 w-4 text-[var(--text-faint)]" aria-hidden />
-                {siteConfig.email}
-                <ArrowUpRight className="ml-auto h-4 w-4 text-[var(--text-faint)] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden />
+                <Mail className="h-4 w-4 shrink-0 text-[var(--text-faint)]" aria-hidden />
+                <span className="min-w-0 truncate">{siteConfig.email}</span>
+                <ArrowUpRight className="ml-auto h-4 w-4 shrink-0 text-[var(--text-faint)] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden />
               </a>
               <a
                 href={siteConfig.social.linkedin}

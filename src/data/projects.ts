@@ -19,7 +19,7 @@ export type Project = {
   features?: string[];
   liveUrl?: string;
   githubUrl?: string;
-  /** Visual identity used to render the abstract project preview (no fabricated screenshots). */
+  /** Illustrative preview image for the project (AI-generated UI illustration, not a screenshot of the live product). */
   image?: string;
   visual: {
     accent: string; // tailwind-style hex used for gradient/border accents
@@ -28,6 +28,75 @@ export type Project = {
 };
 
 export const projects: Project[] = [
+  {
+    id: "webaudit",
+    slug: "webaudit",
+    title: "Auditly — Website Audit AI",
+    category: "SaaS / Full-Stack Web App",
+    tagline: "Technical website intelligence with deterministic scores and evidence-backed fixes.",
+    description:
+      "A full-stack SaaS web app that audits public websites and prioritises what to fix next. Scores are computed deterministically, not guessed by AI — every finding carries its evidence, why it matters, and how to fix it, with an AI layer that only explains verified findings.",
+    technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS", "PostgreSQL", "Drizzle ORM"],
+    role: "Frontend Developer",
+    featured: true,
+    liveUrl: "https://web-auditly.vercel.app/",
+    githubUrl: "https://github.com/RafayDev123/webaudit",
+    image: "/auditly.webp",
+    features: [
+      "Async audit jobs with real stage-by-stage progress",
+      "Overall and category scores for performance, SEO, accessibility, security and mobile UX",
+      "Findings with why it matters, how to fix it, and evidence",
+      "Technology detection and audit history with trend deltas",
+      "Security-focused URL validation with SSRF protections",
+    ],
+    visual: { accent: "#0ea5e9", kind: "dashboard" },
+  },
+  {
+    id: "dueping",
+    slug: "dueping",
+    title: "DuePing",
+    category: "SaaS / Invoice & Payments",
+    tagline: "Invoice management, payment tracking and respectful reminders for freelancers.",
+    description:
+      "Invoice management, payment tracking and respectful reminder automation for freelancers, agencies and small businesses. DuePing records payments you confirm — it is not a bank or payment processor — and keeps every invoice, partial payment and follow-up in one workspace.",
+    technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS", "PostgreSQL", "Drizzle ORM"],
+    role: "Frontend Developer",
+    featured: true,
+    liveUrl: "https://dueping-kohl.vercel.app/",
+    githubUrl: "https://github.com/RafayDev123/DuePing",
+    image: "/dueping.webp",
+    features: [
+      "Invoice editor with live preview, PDF export and private client links",
+      "Payment ledger with partial payments, reversals and corrections",
+      "Scheduled reminders with 3-language templates, quiet hours and timezones",
+      "WhatsApp click-to-chat follow-ups, including Urdu / Roman Urdu templates",
+      "Client portal, 8 report types, audit log and CSV import",
+    ],
+    visual: { accent: "#14b8a6", kind: "dashboard" },
+  },
+  {
+    id: "pixeltrace",
+    slug: "pixeltrace",
+    title: "PixelTrace",
+    category: "Web Tool / Image Intelligence",
+    tagline: "Inspect what is really inside an image — EXIF, IPTC, XMP and forensic signals.",
+    description:
+      "An image intelligence and metadata analyser. Upload one or many images and inspect the EXIF, IPTC, XMP, ICC and file-structure metadata embedded in them, with transparent rule-based forensic indicators, SHA-256 fingerprints and duplicate detection. It reports only what is in the file — it never guesses a device, photographer or location, and never declares an image authentic or fake.",
+    technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS", "PostgreSQL", "Drizzle ORM"],
+    role: "Frontend Developer",
+    featured: true,
+    liveUrl: "https://pixeltrace.vercel.app/",
+    githubUrl: "https://github.com/RafayDev123/PixelTrace",
+    image: "/pixeltrace.webp",
+    features: [
+      "Drag-and-drop and bulk upload with per-file status and retry",
+      "Metadata in 8 explorable sections, with search, copy and raw JSON",
+      "15+ forensic rules, each with evidence, explanation and limitations",
+      "SHA-256 fingerprints and duplicate detection",
+      "Serial numbers and GPS hidden by default; JSON, CSV and PDF reports",
+    ],
+    visual: { accent: "#8b5cf6", kind: "browser" },
+  },
   {
     id: "saas-fusion",
     slug: "saas-fusion",
@@ -47,7 +116,7 @@ export const projects: Project[] = [
       "Product search, filters, and browsing",
       "Admin management and commerce operations",
     ],
-    image: "/Saas-fushion.png",
+    image: "/saas-fusion.webp",
     visual: { accent: "#7c3aed", kind: "dashboard" },
   },
   {
@@ -67,7 +136,7 @@ export const projects: Project[] = [
       "Up-to-date content",
       "Responsive interface across breakpoints",
     ],
-    image: "/NewsApp.png",
+    image: "/news-app.webp",
     visual: { accent: "#6366f1", kind: "browser" },
   },
   {
@@ -81,7 +150,7 @@ export const projects: Project[] = [
     technologies: ["HTML5", "CSS3", "JavaScript"],
     role: "Frontend Developer",
     featured: true,
-    image: "/Ar-dashboard.png",
+    image: "/smit-dashboard.webp",
     visual: { accent: "#22d3ee", kind: "dashboard" },
   },
   {
@@ -95,7 +164,7 @@ export const projects: Project[] = [
     technologies: ["HTML5", "CSS3", "Bootstrap"],
     role: "Frontend Developer",
     featured: true,
-    image: "/Executive-Chauffeur-Service.png",
+    image: "/executive-chauffeur.webp",
     visual: { accent: "#f59e0b", kind: "browser" },
   },
   {
@@ -108,7 +177,7 @@ export const projects: Project[] = [
       "A responsive healthcare website centered around usability and patient-friendly navigation.",
     technologies: ["HTML5", "CSS3"],
     role: "Frontend Developer",
-    image: "/Medical-webpage.png",
+    image: "/medical-webpage.webp",
     visual: { accent: "#34d399", kind: "browser" },
   },
   {
@@ -121,7 +190,7 @@ export const projects: Project[] = [
       "A modern digital-brand website for a technology-focused company, built with an emphasis on clarity and visual identity.",
     technologies: ["HTML5", "CSS3", "JavaScript"],
     role: "Frontend Developer",
-    image: "/Aithoes.png",
+    image: "/aitheos.webp",
     visual: { accent: "#818cf8", kind: "browser" },
   },
   {
@@ -134,7 +203,7 @@ export const projects: Project[] = [
       "A business-facing product catalogue website focused on clear structure and easy browsing.",
     technologies: ["HTML5", "CSS3", "Bootstrap", "JavaScript"],
     role: "Frontend Developer",
-    image: "/Ar-dashboard.png",
+    image: "/ar-business.webp",
     visual: { accent: "#f472b6", kind: "browser" },
   },
   {
@@ -147,7 +216,7 @@ export const projects: Project[] = [
       "A UI-focused web tool built with an emphasis on a clean, usable interface.",
     technologies: ["HTML5", "CSS3", "JavaScript"],
     role: "Frontend Developer",
-    image: "/BeepTool.png",
+    image: "/beeptool.webp",
     visual: { accent: "#60a5fa", kind: "dashboard" },
   },
   {
@@ -160,7 +229,7 @@ export const projects: Project[] = [
       "A service website built around a clear call-to-action and simple navigation.",
     technologies: ["HTML5", "CSS3", "Bootstrap"],
     role: "Frontend Developer",
-    image: "/clean-phone.png",
+    image: "/clean-phone.webp",
     visual: { accent: "#a78bfa", kind: "browser" },
   },
   {
@@ -173,7 +242,7 @@ export const projects: Project[] = [
       "A retail brand page focused on product presentation and a straightforward shopping-adjacent layout.",
     technologies: ["HTML5", "CSS3", "Bootstrap"],
     role: "Frontend Developer",
-    image: "/Royal-vapo-store.png",
+    image: "/royal-vapoo-store.webp",
     visual: { accent: "#fb7185", kind: "mobile" },
   },
 ];
