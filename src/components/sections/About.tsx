@@ -25,7 +25,7 @@ export function About() {
             </div>
             <dl className="mt-10 space-y-5">
               {facts.map((fact) => (
-                <div key={fact.label} className="flex justify-between gap-4 border-t border-[var(--border)] pt-3 first:border-t-0 first:pt-0">
+                <div key={fact.label} className="flex flex-wrap justify-between gap-x-4 gap-y-1 border-t border-[var(--border)] pt-3 first:border-t-0 first:pt-0">
                   <dt className="font-mono text-xs uppercase tracking-wide text-[var(--text-faint)]">{fact.label}</dt>
                   <dd className="text-right text-sm text-[var(--text)]">{fact.value}</dd>
                 </div>

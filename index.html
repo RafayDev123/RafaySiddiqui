@@ -15,7 +15,12 @@
     />
     <meta name="author" content="Rafay Siddiqui" />
     <meta name="robots" content="index, follow" />
+    <meta name="geo.region" content="PK-SD" />
+    <meta name="geo.placename" content="Hyderabad, Pakistan" />
+    <meta name="geo.position" content="25.3960;68.3578" />
+    <meta name="ICBM" content="25.3960, 68.3578" />
     <link rel="canonical" href="https://rafaysiddiqui.vercel.app/" />
+    <link rel="alternate" hreflang="en" href="https://rafaysiddiqui.vercel.app/" />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Rafay Siddiqui" />
@@ -63,30 +68,75 @@
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "Person",
-        "name": "Rafay Siddiqui",
-        "jobTitle": "Frontend and Web Developer",
-        "description": "Frontend and web developer in Hyderabad, Pakistan, building responsive websites and web applications with React, Next.js, and TypeScript.",
-        "@id": "https://rafaysiddiqui.vercel.app/#person",
-        "url": "https://rafaysiddiqui.vercel.app/",
-        "email": "mailto:rafaysiddiqui713@gmail.com",
-        "address": {
-          "@type": "PostalAddress",
-          "addressLocality": "Hyderabad",
-          "addressCountry": "Pakistan"
-        },
-        "sameAs": [
-          "https://github.com/RafayDev123/",
-          "https://www.linkedin.com/in/muhmmadrafay/"
-        ],
-        "knowsAbout": [
-          "React.js",
-          "Next.js",
-          "TypeScript",
-          "JavaScript",
-          "Tailwind CSS",
-          "GSAP",
-          "AI-Powered Web Development"
+        "@graph": [
+          {
+            "@type": "Person",
+            "@id": "https://rafaysiddiqui.vercel.app/#person",
+            "name": "Rafay Siddiqui",
+            "jobTitle": "Frontend and Web Developer",
+            "description": "Frontend and web developer in Hyderabad, Pakistan, building responsive websites and web applications with React, Next.js, and TypeScript.",
+            "url": "https://rafaysiddiqui.vercel.app/",
+            "email": "mailto:rafaysiddiqui713@gmail.com",
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Hyderabad",
+              "addressRegion": "Sindh",
+              "addressCountry": "PK"
+            },
+            "sameAs": [
+              "https://github.com/RafayDev123/",
+              "https://www.linkedin.com/in/muhmmadrafay/"
+            ],
+            "knowsAbout": [
+              "React.js",
+              "Next.js",
+              "TypeScript",
+              "JavaScript",
+              "Tailwind CSS",
+              "GSAP",
+              "PostgreSQL",
+              "Drizzle ORM",
+              "AI-Powered Web Development"
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://rafaysiddiqui.vercel.app/#website",
+            "name": "Rafay Siddiqui — Frontend & Web Developer in Hyderabad",
+            "url": "https://rafaysiddiqui.vercel.app/",
+            "inLanguage": "en",
+            "publisher": { "@id": "https://rafaysiddiqui.vercel.app/#person" }
+          },
+          {
+            "@type": "ItemList",
+            "name": "Selected work by Rafay Siddiqui",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "Auditly — Website Audit AI", "url": "https://rafaysiddiqui.vercel.app/work/webaudit" },
+              { "@type": "ListItem", "position": 2, "name": "DuePing", "url": "https://rafaysiddiqui.vercel.app/work/dueping" },
+              { "@type": "ListItem", "position": 3, "name": "PixelTrace", "url": "https://rafaysiddiqui.vercel.app/work/pixeltrace" },
+              { "@type": "ListItem", "position": 4, "name": "SaaS Fusion", "url": "https://rafaysiddiqui.vercel.app/work/saas-fusion" },
+              { "@type": "ListItem", "position": 5, "name": "News App", "url": "https://rafaysiddiqui.vercel.app/work/news-app" },
+              { "@type": "ListItem", "position": 6, "name": "SMIT Dashboard", "url": "https://rafaysiddiqui.vercel.app/work/smit-dashboard" },
+              { "@type": "ListItem", "position": 7, "name": "Executive Chauffeur Service", "url": "https://rafaysiddiqui.vercel.app/work/executive-chauffeur-service" },
+              { "@type": "ListItem", "position": 8, "name": "Medical Webpage", "url": "https://rafaysiddiqui.vercel.app/work/medical-webpage" },
+              { "@type": "ListItem", "position": 9, "name": "AITHEOS", "url": "https://rafaysiddiqui.vercel.app/work/aitheos" },
+              { "@type": "ListItem", "position": 10, "name": "AR Business", "url": "https://rafaysiddiqui.vercel.app/work/ar-business" },
+              { "@type": "ListItem", "position": 11, "name": "BeepTool", "url": "https://rafaysiddiqui.vercel.app/work/beeptool" },
+              { "@type": "ListItem", "position": 12, "name": "Clean Phone", "url": "https://rafaysiddiqui.vercel.app/work/clean-phone" },
+              { "@type": "ListItem", "position": 13, "name": "Royal Vapoo Store", "url": "https://rafaysiddiqui.vercel.app/work/royal-vapoo-store" }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              { "@type": "Question", "name": "Who is Rafay Siddiqui?", "acceptedAnswer": { "@type": "Answer", "text": "Rafay Siddiqui is a frontend and web developer in Hyderabad, Pakistan, building responsive websites and web apps with React, Next.js, and TypeScript." } },
+              { "@type": "Question", "name": "What services does Rafay Siddiqui offer?", "acceptedAnswer": { "@type": "Answer", "text": "Website design and development, Figma-to-code implementation, React and Next.js interfaces, and AI-assisted development including chatbots and practical AI-powered tools." } },
+              { "@type": "Question", "name": "What technologies does Rafay Siddiqui use?", "acceptedAnswer": { "@type": "Answer", "text": "React, Next.js, TypeScript, JavaScript, Tailwind CSS, Bootstrap, Material UI, GSAP, Firebase, Supabase and REST APIs, with PostgreSQL and Drizzle ORM for full-stack apps." } },
+              { "@type": "Question", "name": "What are Rafay Siddiqui's recent projects?", "acceptedAnswer": { "@type": "Answer", "text": "Auditly, a website audit AI at web-auditly.vercel.app; DuePing, invoice management and payment reminders at dueping-kohl.vercel.app; and PixelTrace, an image metadata analyser at pixeltrace.vercel.app." } },
+              { "@type": "Question", "name": "Is Rafay Siddiqui available for freelance work?", "acceptedAnswer": { "@type": "Answer", "text": "Yes — Rafay Siddiqui is available for freelance frontend and web development work. Use the contact section on this page to get in touch." } },
+              { "@type": "Question", "name": "Where is Rafay Siddiqui based?", "acceptedAnswer": { "@type": "Answer", "text": "Rafay Siddiqui is based in Hyderabad, Pakistan, and works as a frontend developer at Sidz Solution." } }
+            ]
+          }
         ]
       }
     </script>

@@ -3,18 +3,21 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --bg: #0a0a0c;
-  --bg-elevated: #111114;
-  --surface: #16161b;
-  --surface-hover: #1c1c22;
-  --border: rgba(255, 255, 255, 0.08);
-  --border-strong: rgba(255, 255, 255, 0.16);
-  --text: #f4f2ee;
-  --text-muted: #9a9aa5;
-  --text-faint: #65656e;
-  --accent: #6f6bfb;
-  --accent-2: #38d0ff;
-  --accent-soft: rgba(111, 107, 251, 0.14);
+  --bg: #08080b;
+  --bg-elevated: #101014;
+  --surface: #121218;
+  --surface-hover: #1a1a22;
+  --border: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.18);
+  --text: #f5f4f1;
+  --text-muted: #a2a2ad;
+  --text-faint: #6b6b75;
+  --accent: #6366f1;
+  --accent-2: #0ea5e9;
+  --accent-soft: rgba(99, 102, 241, 0.12);
+  --radius-lg: 1.5rem;
+  --radius-md: 1rem;
+  --shadow-card: 0 20px 50px -30px rgba(0, 0, 0, 0.8);
   --font-display: "Space Grotesk", "Inter", sans-serif;
   --font-body: "Inter", "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
@@ -98,6 +101,7 @@ html {
 
 .font-display {
   font-family: var(--font-display);
+  letter-spacing: -0.02em;
 }
 .font-mono {
   font-family: var(--font-mono);
@@ -111,6 +115,18 @@ html {
 
 .text-balance {
   text-wrap: balance;
+}
+
+/* Modern touches: gradient accent text, soft glass surfaces, image polish. */
+
+.glass {
+  background: color-mix(in srgb, var(--surface) 72%, transparent);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+img {
+  max-width: 100%;
 }
 
 /* Reduce/disable motion for users and pages that request it. */

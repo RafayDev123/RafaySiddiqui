@@ -9,10 +9,11 @@ import { useDocumentMeta } from "@/lib/useDocumentMeta";
 import pageMetadata from "@/data/pageMetadata.json";
 import { cn } from "@/utils/cn";
 
-const filters = ["All", "React", "Websites", "Dashboards / Tools"] as const;
+const filters = ["All", "Full-Stack", "React", "Websites", "Dashboards / Tools"] as const;
 
 function matchesFilter(filter: (typeof filters)[number], techs: string[], category: string) {
   if (filter === "All") return true;
+  if (filter === "Full-Stack") return /saas|full-stack/i.test(category) || techs.includes("PostgreSQL");
   if (filter === "React") return techs.includes("React");
   if (filter === "Dashboards / Tools") return /dashboard|tool/i.test(category);
   return /website|brand|catalogue|retail|service|healthcare/i.test(category);
@@ -41,7 +42,7 @@ export default function Work() {
           Selected work
         </h1>
         <p className="mt-4 max-w-lg text-[15px] leading-relaxed text-[var(--text-muted)]">
-          Nine frontend projects, including React applications, dashboards, and responsive marketing and brand websites.
+          {projects.length} frontend and full-stack projects, including Auditly, DuePing and PixelTrace — Next.js apps with PostgreSQL — plus React applications, dashboards, and responsive marketing and brand websites.
         </p>
 
         <div className="mt-10 flex flex-wrap gap-2" role="group" aria-label="Filter projects">
