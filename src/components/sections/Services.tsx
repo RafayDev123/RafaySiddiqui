@@ -7,7 +7,7 @@ import { useSectionNav } from "@/lib/useSectionNav";
 export function Services() {
   const goToSection = useSectionNav();
   return (
-    <section className="border-b border-[var(--border)] py-24 sm:py-28" aria-label="How I work">
+    <section className="border-b border-[var(--border)] py-16 sm:py-20" aria-label="How I work">
       <Container>
         <SectionHeading
           eyebrow="How I work"

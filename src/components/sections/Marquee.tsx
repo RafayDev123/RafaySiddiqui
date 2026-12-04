@@ -108,12 +108,12 @@ export function Marquee() {
     <section
       ref={rootRef}
       aria-label="Highlights"
-      className="overflow-hidden border-b border-[var(--border)] py-14 sm:py-20"
+      className="overflow-hidden border-b border-[var(--border)] py-10 sm:py-12"
     >
       <div className="-mx-4 -rotate-2 border-y border-[var(--border)] bg-[var(--surface)]">
         <Band items={band1} outline bandRef={band1Ref} />
       </div>
-      <div className="-mx-4 mt-4 rotate-[1.5deg] border-y border-[var(--border)]">
+      <div className="-mx-4 mt-5 -rotate-2 border-y border-[var(--border)]">
         <Band items={band2} bandRef={band2Ref} />
       </div>
       <p className="sr-only">

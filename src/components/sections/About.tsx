@@ -15,7 +15,7 @@ const facts = [
 export function About() {
   const goToSection = useSectionNav();
   return (
-    <section id="about" className="scroll-mt-16 border-b border-[var(--border)] py-24 sm:py-28" aria-label="About">
+    <section id="about" className="scroll-mt-16 border-b border-[var(--border)] py-16 sm:py-20" aria-label="About">
       <Container>
         <div className="grid gap-14 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
           <Reveal>

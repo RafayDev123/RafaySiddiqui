@@ -61,7 +61,7 @@ export function Navbar({ onOpenPalette }: { onOpenPalette: () => void }) {
       <header
         className={cn(
           "fixed inset-x-0 top-0 z-50 transition-all duration-300",
-          scrolled ? "border-b border-[var(--border)] bg-[var(--bg)]/85 backdrop-blur-md" : "bg-transparent"
+          scrolled ? "border-b border-[var(--border)] bg-[var(--bg)]" : "bg-transparent"
         )}
       >
         <nav className="mx-auto flex h-16 max-w-[1280px] items-center justify-between px-5 sm:px-8 lg:px-12">

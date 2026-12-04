@@ -37,7 +37,7 @@ export function AIFocus() {
   );
 
   return (
-    <section className="border-b border-[var(--border)] py-24 sm:py-28" aria-label="AI-powered development">
+    <section className="border-b border-[var(--border)] py-16 sm:py-20" aria-label="AI-powered development">
       <Container>
         <div className="grid gap-14 lg:grid-cols-2 lg:gap-20">
           <div>

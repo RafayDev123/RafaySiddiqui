@@ -9,7 +9,7 @@ import { cn } from "@/utils/cn";
 // focus the site keeps coming back to, so it gets the accent treatment.
 export function Stack() {
   return (
-    <section id="stack" className="scroll-mt-16 border-b border-[var(--border)] py-24 sm:py-28" aria-label="Technology stack">
+    <section id="stack" className="scroll-mt-16 border-b border-[var(--border)] py-16 sm:py-20" aria-label="Technology stack">
       <Container>
         <SectionHeading
           eyebrow="Current focus"

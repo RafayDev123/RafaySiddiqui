@@ -13,7 +13,7 @@ const filters = ["All", "Full-Stack", "React", "Websites", "Dashboards / Tools"]
 
 function matchesFilter(filter: (typeof filters)[number], techs: string[], category: string) {
   if (filter === "All") return true;
-  if (filter === "Full-Stack") return /saas|full-stack/i.test(category) || techs.includes("PostgreSQL");
+  if (filter === "Full-Stack") return /full-stack/i.test(category) || techs.includes("PostgreSQL");
   if (filter === "React") return techs.includes("React");
   if (filter === "Dashboards / Tools") return /dashboard|tool/i.test(category);
   return /website|brand|catalogue|retail|service|healthcare/i.test(category);

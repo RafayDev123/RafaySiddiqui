@@ -10,7 +10,7 @@ import { cn } from "@/utils/cn";
 // role on a vertical rail on the right. Reads as a career story, not a list.
 export function Experience() {
   return (
-    <section id="experience" className="scroll-mt-16 border-b border-[var(--border)] py-24 sm:py-28" aria-label="Experience">
+    <section id="experience" className="scroll-mt-16 border-b border-[var(--border)] py-16 sm:py-20" aria-label="Experience">
       <Container>
         <div className="grid gap-12 lg:grid-cols-[320px_1fr] lg:gap-20">
           <div className="lg:sticky lg:top-28 lg:self-start">

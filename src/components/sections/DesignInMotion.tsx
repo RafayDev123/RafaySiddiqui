@@ -69,9 +69,9 @@ export function DesignInMotion() {
       const ctx = gsap.context(() => {
         gsap.fromTo(
           line1Ref.current,
-          { xPercent: -9 },
+          { xPercent: -5 },
           {
-            xPercent: 9,
+            xPercent: 5,
             ease: "none",
             scrollTrigger: {
               trigger: rootRef.current,
@@ -83,9 +83,9 @@ export function DesignInMotion() {
         );
         gsap.fromTo(
           line2Ref.current,
-          { xPercent: 9 },
+          { xPercent: 5 },
           {
-            xPercent: -9,
+            xPercent: -5,
             ease: "none",
             scrollTrigger: {
               trigger: rootRef.current,
@@ -116,11 +116,11 @@ export function DesignInMotion() {
           gsap.set(card, {
             xPercent: -50,
             yPercent: -50,
-            x: offset * 300,
-            rotationY: -offset * 32,
-            z: -abs * 190,
-            scale: 1 - Math.min(abs * 0.09, 0.32),
-            opacity: abs > 2.6 ? 0 : 1 - Math.min(abs * 0.3, 0.78),
+            x: offset * 360,
+            rotationY: -offset * 26,
+            z: -abs * 150,
+            scale: 1 - Math.min(abs * 0.07, 0.25),
+            opacity: abs > 3.2 ? 0 : 1 - Math.min(abs * 0.18, 0.45),
           });
         });
       };
@@ -156,7 +156,7 @@ export function DesignInMotion() {
       className="overflow-hidden border-b border-[var(--border)]"
     >
       {/* Kinetic headline */}
-      <div className="py-20 sm:py-28">
+      <div className="py-14 sm:py-20">
         <Container>
           <p className="text-center font-mono text-xs uppercase tracking-[0.25em] text-[var(--text-faint)]">
             Design in motion — first screens of real work
@@ -165,14 +165,14 @@ export function DesignInMotion() {
         <div className="mt-8 select-none" aria-hidden="true">
           <span
             ref={line1Ref}
-            className="block w-max whitespace-nowrap font-display text-[clamp(3.4rem,13vw,11rem)] font-bold leading-[0.95] tracking-[-0.03em] text-[var(--text)]"
+            className="block w-max whitespace-nowrap font-display text-[clamp(2.6rem,9.5vw,8rem)] font-bold leading-[0.95] tracking-[-0.03em] text-[var(--text)]"
           >
             DESIGN IN
           </span>
           <span className="block text-right">
             <span
               ref={line2Ref}
-              className="text-outline inline-block w-max whitespace-nowrap font-display text-[clamp(3.4rem,13vw,11rem)] font-bold leading-[0.95] tracking-[-0.03em]"
+              className="text-outline inline-block w-max whitespace-nowrap font-display text-[clamp(2.6rem,9.5vw,8rem)] font-bold leading-[0.95] tracking-[-0.03em]"
             >
               MOTION
             </span>
@@ -187,8 +187,8 @@ export function DesignInMotion() {
 
       {/* Cover-flow reel */}
       {arcMode ? (
-        <div ref={pinRef} className="relative flex h-svh items-center justify-center">
-          <div className="relative h-[62vh] w-full [perspective:1400px]">
+        <div ref={pinRef} className="relative flex h-[82vh] items-center justify-center">
+          <div className="relative h-[56vh] w-full [perspective:1400px]">
             {/* Orbit line under the arc */}
             <svg
               className="pointer-events-none absolute left-1/2 top-[68%] h-[220px] w-[86%] -translate-x-1/2 text-[var(--border-strong)]"
@@ -204,7 +204,7 @@ export function DesignInMotion() {
                 ref={(el) => {
                   cardRefs.current[i] = el;
                 }}
-                className="absolute left-1/2 top-1/2 w-[min(64vw,540px)]"
+                className="absolute left-1/2 top-1/2 w-[min(58vw,480px)]"
                 style={{ transformStyle: "preserve-3d" }}
               >
                 <ReelCard project={project} />
@@ -216,7 +216,7 @@ export function DesignInMotion() {
           </p>
         </div>
       ) : (
-        <div className="pb-20 sm:pb-24">
+        <div className="pb-12 sm:pb-16">
           <div className="flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 pb-4 [scrollbar-width:none] sm:px-8 [&::-webkit-scrollbar]:hidden">
             {reelProjects.map((project) => (
               <div key={project.id} className="w-[82vw] shrink-0 snap-center sm:w-[440px]">
@@ -230,7 +230,7 @@ export function DesignInMotion() {
         </div>
       )}
 
-      <Container className="pb-20 sm:pb-24">
+      <Container className="pb-12 sm:pb-16">
         <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[var(--border)] pt-8">
           <p className="max-w-xl text-[15px] leading-relaxed text-[var(--text-muted)]">
             Sites, stores and experiments — a reel of first screens from the

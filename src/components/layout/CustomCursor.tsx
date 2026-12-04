@@ -66,14 +66,14 @@ export function CustomCursor() {
         aria-hidden="true"
         className="cursor-ring pointer-events-none fixed left-0 top-0 z-[80] flex -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border transition-[width,height,border-color,background-color,opacity] duration-200"
         style={{
-          width: view ? 76 : active ? 44 : 28,
-          height: view ? 76 : active ? 44 : 28,
+          width: view ? 56 : active ? 44 : 28,
+          height: view ? 56 : active ? 44 : 28,
           borderColor: view ? "transparent" : active ? "var(--accent)" : "var(--border-strong)",
           backgroundColor: view ? "var(--accent)" : "transparent",
           opacity: view ? 1 : active ? 1 : 0.7,
         }}
       >
-        {view && <ArrowUpRight className="h-6 w-6 text-[#0d0e0b]" aria-hidden />}
+        {view && <ArrowUpRight className="h-5 w-5 text-[var(--bg)]" aria-hidden />}
       </div>
     </>
   );

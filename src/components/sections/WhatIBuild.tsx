@@ -26,7 +26,7 @@ const items = [
 
 export function WhatIBuild() {
   return (
-    <section className="border-b border-[var(--border)] py-24 sm:py-28" aria-label="What I build">
+    <section className="border-b border-[var(--border)] py-16 sm:py-20" aria-label="What I build">
       <Container>
         <Reveal>
           <p className="font-mono text-xs uppercase tracking-[0.28em] text-[var(--accent)]">What I build</p>

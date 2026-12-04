@@ -147,12 +147,12 @@ export function Hero() {
           className="text-balance mx-auto max-w-3xl font-display text-[clamp(2.4rem,7vw,5.2rem)] font-medium leading-[1.03] text-[var(--text)]"
         >
           Frontend developer building{" "}
-          <span className="inline-block h-[1.05em] overflow-hidden align-bottom whitespace-nowrap">
+          <span className="inline-block h-[1.3em] overflow-hidden align-bottom whitespace-nowrap">
             <span ref={rotatorRef} className="block">
               {[...rotatorWords, rotatorWords[0]].map((word, i) => (
                 <span
                   key={`${word}-${i}`}
-                  className="font-serif-accent block leading-[1.05] text-[var(--accent)]"
+                  className="font-serif-accent block leading-[1.3] text-[var(--accent)]"
                 >
                   {word}
                 </span>

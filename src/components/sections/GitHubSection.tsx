@@ -41,7 +41,7 @@ export function GitHubSection() {
   }, []);
 
   return (
-    <section className="border-b border-[var(--border)] py-24 sm:py-28" aria-label="GitHub activity">
+    <section className="border-b border-[var(--border)] py-16 sm:py-20" aria-label="GitHub activity">
       <Container>
         <div className="flex flex-wrap items-end justify-between gap-6">
           <SectionHeading eyebrow="Open source & experiments" title="What's on GitHub." />
@@ -100,17 +100,23 @@ export function GitHubSection() {
                         {repo.name}
                       </span>
                     </div>
-                    <p className="mt-2 line-clamp-2 flex-1 text-sm text-[var(--text-faint)]">
-                      {repo.description ?? "No description provided."}
-                    </p>
+                    {repo.description && (
+                      <p className="mt-2 flex-1 text-sm text-[var(--text-faint)]">
+                        {repo.description}
+                      </p>
+                    )}
                     <div className="mt-4 flex items-center gap-4 font-mono text-xs text-[var(--text-faint)]">
                       {repo.language && <span>{repo.language}</span>}
-                      <span className="inline-flex items-center gap-1">
-                        <Star className="h-3.5 w-3.5" aria-hidden /> {repo.stargazers_count}
-                      </span>
-                      <span className="inline-flex items-center gap-1">
-                        <GitFork className="h-3.5 w-3.5" aria-hidden /> {repo.forks_count}
-                      </span>
+                      {repo.stargazers_count > 0 && (
+                        <span className="inline-flex items-center gap-1">
+                          <Star className="h-3.5 w-3.5" aria-hidden /> {repo.stargazers_count}
+                        </span>
+                      )}
+                      {repo.forks_count > 0 && (
+                        <span className="inline-flex items-center gap-1">
+                          <GitFork className="h-3.5 w-3.5" aria-hidden /> {repo.forks_count}
+                        </span>
+                      )}
                     </div>
                   </a>
                 </Reveal>

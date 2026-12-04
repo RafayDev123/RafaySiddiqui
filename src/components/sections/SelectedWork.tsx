@@ -64,8 +64,8 @@ export function SelectedWork() {
         ref={pinWrapRef}
         className={
           stripMode
-            ? "flex min-h-svh items-center overflow-hidden py-16"
-            : "overflow-x-auto py-20 sm:py-24 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            ? "flex min-h-svh items-center overflow-hidden py-10 [mask-image:linear-gradient(to_right,transparent,black_5%,black_95%,transparent)]"
+            : "overflow-x-auto py-14 sm:py-16 [mask-image:linear-gradient(to_right,transparent,black_4%,black_96%,transparent)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         }
       >
         <div
@@ -78,8 +78,9 @@ export function SelectedWork() {
               Projects
             </p>
             <h2 className="mt-4 font-display text-[clamp(2.2rem,4.5vw,3.6rem)] font-medium leading-[1.05] tracking-[-0.02em] text-[var(--text)]">
-              Selected work <span className="font-serif-accent text-[var(--accent)]">&amp;</span> side
-              projects
+              {"Selected work "}
+              <span className="font-serif-accent text-[var(--accent)]">&amp;</span>
+              {" side projects"}
             </h2>
             <p className="mt-5 max-w-sm text-[15px] leading-relaxed text-[var(--text-muted)]">
               Real projects, built end to end — including three full-stack
@@ -141,7 +142,7 @@ export function SelectedWork() {
       </div>
 
       {/* Side projects */}
-      <Container className="py-20 sm:py-24">
+      <Container className="py-14 sm:py-16">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="font-mono text-xs uppercase tracking-[0.25em] text-[var(--text-faint)]">

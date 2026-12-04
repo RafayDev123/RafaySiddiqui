@@ -14,27 +14,49 @@ import { useMotionPreference } from "@/lib/MotionPreferenceContext";
 export function ProjectRow({ project, index }: { project: Project; index: number }) {
   const previewRef = useRef<HTMLDivElement>(null);
   const rowRef = useRef<HTMLLIElement>(null);
+  const quickToRef = useRef<{ x: gsap.QuickToFunc; y: gsap.QuickToFunc } | null>(null);
   const [hovered, setHovered] = useState(false);
   const { reduced } = useMotionPreference();
 
-  const handleMove = (e: React.MouseEvent) => {
+  // The preview floats up-right of the cursor (flipping to the left near the
+  // right edge) so it never covers the title under the pointer. It snaps to
+  // the cursor on enter so it never shows the previous row's image lagging.
+  const positionPreview = (clientX: number, clientY: number, snap = false) => {
     if (reduced || !previewRef.current) return;
     const canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
     if (!canHover) return;
     const rect = rowRef.current?.getBoundingClientRect();
     if (!rect) return;
-    gsap.to(previewRef.current, {
-      x: e.clientX - rect.left,
-      y: e.clientY - rect.top,
-      duration: 0.4,
-      ease: "power3.out",
-    });
+    const flip = rect.right - clientX < 320;
+    const x = clientX - rect.left + (flip ? -160 : 160);
+    const y = clientY - rect.top - 70;
+    if (snap) {
+      gsap.set(previewRef.current, { x, y });
+      return;
+    }
+    if (!quickToRef.current) {
+      quickToRef.current = {
+        x: gsap.quickTo(previewRef.current, "x", { duration: 0.25, ease: "power3" }),
+        y: gsap.quickTo(previewRef.current, "y", { duration: 0.25, ease: "power3" }),
+      };
+    }
+    quickToRef.current.x(x);
+    quickToRef.current.y(y);
+  };
+
+  const handleEnter = (e: React.MouseEvent) => {
+    positionPreview(e.clientX, e.clientY, true);
+    setHovered(true);
+  };
+
+  const handleMove = (e: React.MouseEvent) => {
+    positionPreview(e.clientX, e.clientY);
   };
 
   return (
     <li
       ref={rowRef}
-      onMouseEnter={() => setHovered(true)}
+      onMouseEnter={handleEnter}
       onMouseLeave={() => setHovered(false)}
       onMouseMove={handleMove}
       className="group relative border-b border-[var(--border)] first:border-t"
@@ -72,7 +94,7 @@ export function ProjectRow({ project, index }: { project: Project; index: number
       {/* Desktop-only floating preview; decorative, never the sole source of info. */}
       <div
         ref={previewRef}
-        className="pointer-events-none absolute left-0 top-0 z-10 hidden w-56 -translate-x-1/2 -translate-y-1/2 transition-opacity duration-300 lg:block"
+        className="pointer-events-none absolute left-0 top-0 z-10 hidden w-48 -translate-x-1/2 -translate-y-1/2 transition-opacity duration-150 lg:block"
         style={{ opacity: hovered ? 1 : 0 }}
         aria-hidden="true"
       >
