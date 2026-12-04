@@ -162,7 +162,7 @@ export function DesignInMotion() {
             Design in motion — first screens of real work
           </p>
         </Container>
-        <div className="mt-8 select-none" aria-hidden="true">
+        <div className="mt-8 select-none px-4" aria-hidden="true">
           <span
             ref={line1Ref}
             className="block w-max whitespace-nowrap font-display text-[clamp(2.6rem,9.5vw,8rem)] font-bold leading-[0.95] tracking-[-0.03em] text-[var(--text)]"

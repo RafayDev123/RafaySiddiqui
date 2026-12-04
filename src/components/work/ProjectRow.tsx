@@ -85,7 +85,7 @@ export function ProjectRow({ project, index }: { project: Project; index: number
             ))}
           </div>
           <ArrowUpRight
-            className="h-5 w-5 text-[var(--text-faint)] transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[var(--accent)]"
+            className="hidden h-5 w-5 text-[var(--text-faint)] transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[var(--accent)] sm:block"
             aria-hidden
           />
         </div>
