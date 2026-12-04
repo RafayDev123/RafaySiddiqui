@@ -18,11 +18,41 @@ const techSignals = [
   "AI-Powered Dev",
 ];
 
+// The headline's second half cycles through what gets built — serif italic,
+// one word at a time, like a flip board. First word is duplicated at the
+// end so the loop wraps seamlessly.
+const rotatorWords = [
+  "real products.",
+  "fast interfaces.",
+  "bold experiences.",
+  "living brands.",
+];
+
 export function Hero() {
   const rootRef = useRef<HTMLDivElement>(null);
   const glowRef = useRef<HTMLDivElement>(null);
+  const rotatorRef = useRef<HTMLSpanElement>(null);
   const { reduced } = useMotionPreference();
   const goToSection = useSectionNav();
+
+  // Word rotator: hold each word, slide the column up one line, repeat.
+  useGSAP(
+    () => {
+      const column = rotatorRef.current;
+      if (!column || reduced) return;
+      const steps = rotatorWords.length + 1; // +1 for the duplicated first word
+      const tl = gsap.timeline({ repeat: -1, repeatDelay: 0.6 });
+      for (let i = 1; i < steps; i++) {
+        tl.to(column, {
+          yPercent: (-100 / steps) * i,
+          duration: 0.7,
+          ease: "power3.inOut",
+        }).to({}, { duration: 1.8 });
+      }
+      tl.set(column, { yPercent: 0 });
+    },
+    { scope: rootRef, dependencies: [reduced] },
+  );
 
   useGSAP(
     () => {
@@ -117,7 +147,18 @@ export function Hero() {
           className="text-balance mx-auto max-w-3xl font-display text-[clamp(2.4rem,7vw,5.2rem)] font-medium leading-[1.03] text-[var(--text)]"
         >
           Frontend developer building{" "}
-          <span className="text-[var(--accent)]">real products.</span>
+          <span className="inline-block h-[1.05em] overflow-hidden align-bottom whitespace-nowrap">
+            <span ref={rotatorRef} className="block">
+              {[...rotatorWords, rotatorWords[0]].map((word, i) => (
+                <span
+                  key={`${word}-${i}`}
+                  className="font-serif-accent block leading-[1.05] text-[var(--accent)]"
+                >
+                  {word}
+                </span>
+              ))}
+            </span>
+          </span>
         </h1>
 
         <p

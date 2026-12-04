@@ -1,6 +1,8 @@
 import { Hero } from "@/components/hero/Hero";
+import { DesignInMotion } from "@/components/sections/DesignInMotion";
 import { WhatIBuild } from "@/components/sections/WhatIBuild";
 import { SelectedWork } from "@/components/sections/SelectedWork";
+import { Marquee } from "@/components/sections/Marquee";
 import { Services } from "@/components/sections/Services";
 import { Experience } from "@/components/sections/Experience";
 import { Stack } from "@/components/sections/Stack";
@@ -20,11 +22,13 @@ export default function Home() {
   return (
     <main id="main">
       <Hero />
+      <DesignInMotion />
+      <SelectedWork />
+      <Marquee />
       <About />
       <Experience />
       <Stack />
       <WhatIBuild />
-      <SelectedWork />
       <Services />
       <AIFocus />
       <GitHubSection />

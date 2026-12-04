@@ -1,14 +1,18 @@
 import { useEffect, useRef, useState } from "react";
+import { ArrowUpRight } from "lucide-react";
 import gsap from "@/lib/gsap";
 import { useMotionPreference } from "@/lib/MotionPreferenceContext";
 
-/** Subtle desktop-only cursor. Never rendered on touch devices, and no-ops under reduced motion. */
+/** Desktop-only cursor. Over project cards it grows into a filled disc
+    with an arrow — the "view" affordance. Never rendered on touch devices,
+    and no-ops under reduced motion. */
 export function CustomCursor() {
   const dotRef = useRef<HTMLDivElement>(null);
   const ringRef = useRef<HTMLDivElement>(null);
   const { reduced } = useMotionPreference();
   const [enabled, setEnabled] = useState(false);
   const [active, setActive] = useState(false);
+  const [view, setView] = useState(false);
 
   useEffect(() => {
     const canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
@@ -35,6 +39,7 @@ export function CustomCursor() {
 
     const onOver = (e: MouseEvent) => {
       const target = e.target as HTMLElement;
+      setView(!!target.closest("[data-cursor='view']"));
       setActive(!!target.closest("a, button, [data-cursor='hover']"));
     };
 
@@ -54,18 +59,22 @@ export function CustomCursor() {
         ref={dotRef}
         aria-hidden="true"
         className="cursor-dot pointer-events-none fixed left-0 top-0 z-[80] h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[var(--accent-2)]"
+        style={{ opacity: view ? 0 : 1 }}
       />
       <div
         ref={ringRef}
         aria-hidden="true"
-        className="cursor-ring pointer-events-none fixed left-0 top-0 z-[80] -translate-x-1/2 -translate-y-1/2 rounded-full border transition-[width,height,border-color,opacity] duration-200"
+        className="cursor-ring pointer-events-none fixed left-0 top-0 z-[80] flex -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border transition-[width,height,border-color,background-color,opacity] duration-200"
         style={{
-          width: active ? 44 : 28,
-          height: active ? 44 : 28,
-          borderColor: active ? "var(--accent)" : "var(--border-strong)",
-          opacity: active ? 1 : 0.7,
+          width: view ? 76 : active ? 44 : 28,
+          height: view ? 76 : active ? 44 : 28,
+          borderColor: view ? "transparent" : active ? "var(--accent)" : "var(--border-strong)",
+          backgroundColor: view ? "var(--accent)" : "transparent",
+          opacity: view ? 1 : active ? 1 : 0.7,
         }}
-      />
+      >
+        {view && <ArrowUpRight className="h-6 w-6 text-[#0d0e0b]" aria-hidden />}
+      </div>
     </>
   );
 }
