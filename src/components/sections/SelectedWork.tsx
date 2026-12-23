@@ -115,6 +115,8 @@ export function SelectedWork() {
                     <img
                       src={project.image}
                       alt={`${project.title} project preview`}
+                      width={project.imageWidth}
+                      height={project.imageHeight}
                       loading="lazy"
                       decoding="async"
                       className="aspect-[16/10] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"

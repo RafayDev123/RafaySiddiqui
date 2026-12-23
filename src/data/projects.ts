@@ -21,6 +21,9 @@ export type Project = {
   githubUrl?: string;
   /** Illustrative preview image for the project (AI-generated UI illustration, not a screenshot of the live product). */
   image?: string;
+  /** Intrinsic pixel size of `image` (for width/height attributes, avoids layout shift). */
+  imageWidth?: number;
+  imageHeight?: number;
   visual: {
     accent: string; // tailwind-style hex used for gradient/border accents
     kind: "browser" | "mobile" | "dashboard";
@@ -42,6 +45,8 @@ export const projects: Project[] = [
     liveUrl: "https://web-auditly.vercel.app/",
     githubUrl: "https://github.com/RafayDev123/webaudit",
     image: "/auditly.webp",
+    imageWidth: 1280,
+    imageHeight: 427,
     features: [
       "Async audit jobs with real stage-by-stage progress",
       "Overall and category scores for performance, SEO, accessibility, security and mobile UX",
@@ -65,6 +70,8 @@ export const projects: Project[] = [
     liveUrl: "https://dueping-kohl.vercel.app/",
     githubUrl: "https://github.com/RafayDev123/DuePing",
     image: "/dueping.webp",
+    imageWidth: 1280,
+    imageHeight: 853,
     features: [
       "Invoice editor with live preview, PDF export and private client links",
       "Payment ledger with partial payments, reversals and corrections",
@@ -88,6 +95,8 @@ export const projects: Project[] = [
     liveUrl: "https://pixeltrace.vercel.app/",
     githubUrl: "https://github.com/RafayDev123/PixelTrace",
     image: "/pixeltrace.webp",
+    imageWidth: 1280,
+    imageHeight: 853,
     features: [
       "Drag-and-drop and bulk upload with per-file status and retry",
       "Metadata in 8 explorable sections, with search, copy and raw JSON",
@@ -117,6 +126,8 @@ export const projects: Project[] = [
       "Admin management and commerce operations",
     ],
     image: "/saas-fusion.webp",
+    imageWidth: 1280,
+    imageHeight: 853,
     visual: { accent: "#7c3aed", kind: "dashboard" },
   },
   {
@@ -137,6 +148,8 @@ export const projects: Project[] = [
       "Responsive interface across breakpoints",
     ],
     image: "/news-app.webp",
+    imageWidth: 1280,
+    imageHeight: 853,
     visual: { accent: "#6366f1", kind: "browser" },
   },
   {
@@ -151,6 +164,8 @@ export const projects: Project[] = [
     role: "Frontend Developer",
     featured: true,
     image: "/smit-dashboard.webp",
+    imageWidth: 1280,
+    imageHeight: 853,
     visual: { accent: "#22d3ee", kind: "dashboard" },
   },
   {
@@ -165,6 +180,8 @@ export const projects: Project[] = [
     role: "Frontend Developer",
     featured: true,
     image: "/executive-chauffeur.webp",
+    imageWidth: 1280,
+    imageHeight: 549,
     visual: { accent: "#f59e0b", kind: "browser" },
   },
   {
@@ -178,6 +195,8 @@ export const projects: Project[] = [
     technologies: ["HTML5", "CSS3"],
     role: "Frontend Developer",
     image: "/medical-webpage.webp",
+    imageWidth: 1280,
+    imageHeight: 427,
     visual: { accent: "#34d399", kind: "browser" },
   },
   {
@@ -191,6 +210,8 @@ export const projects: Project[] = [
     technologies: ["HTML5", "CSS3", "JavaScript"],
     role: "Frontend Developer",
     image: "/aitheos.webp",
+    imageWidth: 1280,
+    imageHeight: 427,
     visual: { accent: "#818cf8", kind: "browser" },
   },
   {
@@ -204,6 +225,8 @@ export const projects: Project[] = [
     technologies: ["HTML5", "CSS3", "Bootstrap", "JavaScript"],
     role: "Frontend Developer",
     image: "/ar-business.webp",
+    imageWidth: 1280,
+    imageHeight: 853,
     visual: { accent: "#f472b6", kind: "browser" },
   },
   {
@@ -217,6 +240,8 @@ export const projects: Project[] = [
     technologies: ["HTML5", "CSS3", "JavaScript"],
     role: "Frontend Developer",
     image: "/beeptool.webp",
+    imageWidth: 1280,
+    imageHeight: 853,
     visual: { accent: "#60a5fa", kind: "dashboard" },
   },
   {
@@ -230,6 +255,8 @@ export const projects: Project[] = [
     technologies: ["HTML5", "CSS3", "Bootstrap"],
     role: "Frontend Developer",
     image: "/clean-phone.webp",
+    imageWidth: 1280,
+    imageHeight: 853,
     visual: { accent: "#a78bfa", kind: "browser" },
   },
   {
@@ -243,6 +270,8 @@ export const projects: Project[] = [
     technologies: ["HTML5", "CSS3", "Bootstrap"],
     role: "Frontend Developer",
     image: "/royal-vapoo-store.webp",
+    imageWidth: 1280,
+    imageHeight: 853,
     visual: { accent: "#fb7185", kind: "mobile" },
   },
 ];

@@ -21,7 +21,15 @@ export function About() {
           <Reveal>
             <p className="font-mono text-xs uppercase tracking-[0.28em] text-[var(--accent)]">About</p>
             <div className="mt-8 h-52 w-52 max-w-full overflow-hidden rounded-2xl border border-[var(--border-strong)] bg-[var(--surface)] sm:h-56 sm:w-56">
-              <img src="/profile.jpg" alt="Rafay Siddiqui" className="h-full w-full object-cover" />
+              <img
+                src="/profile.jpg"
+                alt="Rafay Siddiqui"
+                width={448}
+                height={587}
+                loading="lazy"
+                decoding="async"
+                className="h-full w-full object-cover"
+              />
             </div>
             <dl className="mt-10 space-y-5">
               {facts.map((fact) => (

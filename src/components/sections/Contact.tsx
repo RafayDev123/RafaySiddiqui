@@ -96,10 +96,10 @@
 //                   onErrored={() => setCaptchaToken(null)}
 //                 />
 //               ) : (
-//                 <p className="text-xs text-red-400">reCAPTCHA is not configured.</p>
+//                 <p className="text-xs text-red-700 dark:text-red-400">reCAPTCHA is not configured.</p>
 //               )}
 //               {errors.captcha && (
-//                 <p role="alert" className="mt-1.5 text-xs text-red-400">
+//                 <p role="alert" className="mt-1.5 text-xs text-red-700 dark:text-red-400">
 //                   {errors.captcha}
 //                 </p>
 //               )}
@@ -221,7 +221,7 @@
 //                 placeholder="What are you building?"
 //               />
 //               {errors.message && (
-//                 <p id="message-error" role="alert" className="mt-1.5 text-xs text-red-400">
+//                 <p id="message-error" role="alert" className="mt-1.5 text-xs text-red-700 dark:text-red-400">
 //                   {errors.message}
 //                 </p>
 //               )}
@@ -277,7 +277,7 @@
 //         className="mt-2 w-full rounded-lg border border-[var(--border)] bg-[var(--surface)] px-4 py-3 text-sm text-[var(--text)] outline-none transition-colors focus:border-[var(--accent)]"
 //       />
 //       {error && (
-//         <p id={`${name}-error`} role="alert" className="mt-1.5 text-xs text-red-400">
+//         <p id={`${name}-error`} role="alert" className="mt-1.5 text-xs text-red-700 dark:text-red-400">
 //           {error}
 //         </p>
 //       )}
@@ -651,7 +651,7 @@ export function Contact() {
                 placeholder="What are you building?"
               />
               {errors.message && (
-                <p id="message-error" role="alert" className="mt-1.5 text-xs text-red-400">
+                <p id="message-error" role="alert" className="mt-1.5 text-xs text-red-700 dark:text-red-400">
                   {errors.message}
                 </p>
               )}
@@ -662,10 +662,10 @@ export function Contact() {
                 <div ref={captchaContainerRef} />
               </div>
             ) : (
-              <p className="text-xs text-red-400">reCAPTCHA is not configured.</p>
+              <p className="text-xs text-red-700 dark:text-red-400">reCAPTCHA is not configured.</p>
             )}
             {errors.captcha && (
-              <p role="alert" className="text-xs text-red-400">
+              <p role="alert" className="text-xs text-red-700 dark:text-red-400">
                 {errors.captcha}
               </p>
             )}
@@ -677,7 +677,7 @@ export function Contact() {
               {status === "sending" ? "Sending..." : "Submit"}
             </button>
             {errors.submit && (
-              <p id="submit-error" role="alert" className="text-xs text-red-400">
+              <p id="submit-error" role="alert" className="text-xs text-red-700 dark:text-red-400">
                 {errors.submit}
               </p>
             )}
@@ -725,7 +725,7 @@ function Field({
         className="mt-2 w-full rounded-lg border border-[var(--border)] bg-[var(--surface)] px-4 py-3 text-sm text-[var(--text)] outline-none transition-colors focus:border-[var(--accent)]"
       />
       {error && (
-        <p id={`${name}-error`} role="alert" className="mt-1.5 text-xs text-red-400">
+        <p id={`${name}-error`} role="alert" className="mt-1.5 text-xs text-red-700 dark:text-red-400">
           {error}
         </p>
       )}

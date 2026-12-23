@@ -17,11 +17,16 @@ function ReelCard({ project }: { project: Project }) {
       className="group block"
       aria-label={`${project.title} — view case study`}
     >
-      <div className="overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-[0_24px_60px_-30px_rgba(0,0,0,0.8)]">
+      <div
+        data-reel-img
+        className="overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-[0_24px_60px_-30px_rgba(0,0,0,0.8)]"
+      >
         {project.image ? (
           <img
             src={project.image}
             alt={`${project.title} project preview`}
+            width={project.imageWidth}
+            height={project.imageHeight}
             loading="lazy"
             decoding="async"
             className="aspect-[16/10] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
@@ -120,8 +125,15 @@ export function DesignInMotion() {
             rotationY: -offset * 26,
             z: -abs * 150,
             scale: 1 - Math.min(abs * 0.07, 0.25),
-            opacity: abs > 3.2 ? 0 : 1 - Math.min(abs * 0.18, 0.45),
+            // Far cards leave the stage entirely; near cards stay fully
+            // opaque so their captions keep readable contrast — only the
+            // image dims as it recedes (see below).
+            autoAlpha: abs > 3.2 ? 0 : 1,
           });
+          const img = card.querySelector<HTMLElement>("[data-reel-img]");
+          if (img) {
+            gsap.set(img, { opacity: 1 - Math.min(abs * 0.18, 0.45) });
+          }
         });
       };
       applyArc(0);
@@ -155,6 +167,7 @@ export function DesignInMotion() {
       aria-label="Design in motion"
       className="overflow-hidden border-b border-[var(--border)]"
     >
+      <h2 className="sr-only">Design in motion — selected project previews</h2>
       {/* Kinetic headline */}
       <div className="py-14 sm:py-20">
         <Container>

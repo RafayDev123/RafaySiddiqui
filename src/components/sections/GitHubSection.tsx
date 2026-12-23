@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, BookMarked, Star, GitFork } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -18,30 +18,82 @@ type Repo = {
 
 const GITHUB_USERNAME = "RafayDev123";
 
+const CACHE_KEY = "github-repos-cache-v1";
+const CACHE_TTL_MS = 60 * 60 * 1000; // 1 hour — keeps us well under GitHub's unauthenticated rate limit
+
 export function GitHubSection() {
   const [repos, setRepos] = useState<Repo[] | null>(null);
   const [status, setStatus] = useState<"loading" | "ready" | "error">("loading");
+  const sectionRef = useRef<HTMLElement>(null);
 
+  // Fetch only when the section approaches the viewport, and serve repeat
+  // visits from a short-lived cache. This keeps a third-party request (and
+  // any rate-limit console noise) out of the initial page load.
   useEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return;
     const controller = new AbortController();
-    fetch(`https://api.github.com/users/${GITHUB_USERNAME}/repos?sort=updated&per_page=6`, {
-      signal: controller.signal,
-      headers: { Accept: "application/vnd.github+json" },
-    })
-      .then((res) => {
-        if (!res.ok) throw new Error("GitHub API unavailable");
-        return res.json();
+    let started = false;
+
+    const load = () => {
+      if (started) return;
+      started = true;
+      try {
+        const cached = localStorage.getItem(CACHE_KEY);
+        if (cached) {
+          const { at, data } = JSON.parse(cached) as { at: number; data: Repo[] };
+          if (Date.now() - at < CACHE_TTL_MS && Array.isArray(data)) {
+            setRepos(data);
+            setStatus("ready");
+            return;
+          }
+        }
+      } catch {
+        // Cache is best-effort; fall through to the network.
+      }
+      fetch(`https://api.github.com/users/${GITHUB_USERNAME}/repos?sort=updated&per_page=6`, {
+        signal: controller.signal,
+        headers: { Accept: "application/vnd.github+json" },
       })
-      .then((data: Repo[]) => {
-        setRepos(Array.isArray(data) ? data : []);
-        setStatus("ready");
-      })
-      .catch(() => setStatus("error"));
-    return () => controller.abort();
+        .then((res) => {
+          if (!res.ok) throw new Error("GitHub API unavailable");
+          return res.json();
+        })
+        .then((data: Repo[]) => {
+          const list = Array.isArray(data) ? data : [];
+          setRepos(list);
+          setStatus("ready");
+          try {
+            localStorage.setItem(CACHE_KEY, JSON.stringify({ at: Date.now(), data: list }));
+          } catch {
+            // Ignore storage failures (private mode, quota).
+          }
+        })
+        .catch(() => setStatus("error"));
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          observer.disconnect();
+          load();
+        }
+      },
+      { rootMargin: "600px" },
+    );
+    observer.observe(section);
+    return () => {
+      observer.disconnect();
+      controller.abort();
+    };
   }, []);
 
   return (
-    <section className="border-b border-[var(--border)] py-16 sm:py-20" aria-label="GitHub activity">
+    <section
+      ref={sectionRef}
+      className="border-b border-[var(--border)] py-16 sm:py-20"
+      aria-label="GitHub activity"
+    >
       <Container>
         <div className="flex flex-wrap items-end justify-between gap-6">
           <SectionHeading eyebrow="Open source & experiments" title="What's on GitHub." />

@@ -14,7 +14,7 @@
   --border-strong: rgba(244, 241, 232, 0.2);
   --text: #f4f1e8;
   --text-muted: #a8a496;
-  --text-faint: #6f6d61;
+  --text-faint: #8a8878; /* ≥4.5:1 on bg/surface/hover (WCAG AA for small text) */
   --accent: #c8f542;
   --accent-2: #f5c542;
   --accent-soft: rgba(200, 245, 66, 0.12);
@@ -36,7 +36,7 @@
   --border-strong: rgba(20, 20, 15, 0.22);
   --text: #16150e;
   --text-muted: #5b594d;
-  --text-faint: #8b8878;
+  --text-faint: #66634f; /* ≥4.5:1 on bg/surface/hover (WCAG AA for small text) */
   --accent: #3f6d00;
   --accent-2: #9a6b00;
   --accent-soft: rgba(63, 109, 0, 0.1);
