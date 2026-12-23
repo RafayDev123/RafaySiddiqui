@@ -410,7 +410,11 @@ export function Contact() {
     if (!recaptchaSiteKey || !container) return;
 
     let active = true;
-    loadEnterpriseRecaptcha()
+    let observer: IntersectionObserver | undefined;
+
+    const start = () => {
+      if (!active) return;
+      loadEnterpriseRecaptcha()
       .then((api) => {
         if (!active) return;
         const widgetId = api.render(container, {
@@ -431,17 +435,34 @@ export function Contact() {
         });
         resetCaptchaRef.current = () => api.reset(widgetId);
       })
-      .catch(() => {
-        if (active) {
-          setErrors((current) => ({
-            ...current,
-            captcha: "reCAPTCHA could not load. Please refresh and try again.",
-          }));
+        .catch(() => {
+          if (active) {
+            setErrors((current) => ({
+              ...current,
+              captcha: "reCAPTCHA could not load. Please refresh and try again.",
+            }));
+          }
+        });
+    };
+
+    // Load reCAPTCHA only when the form approaches the viewport. Eager
+    // loading put a third-party script (and its console errors) in the
+    // initial page load for every visitor, including those who never
+    // reach the contact section.
+    observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          observer?.disconnect();
+          start();
         }
-      });
+      },
+      { rootMargin: "800px" },
+    );
+    observer.observe(container);
 
     return () => {
       active = false;
+      observer?.disconnect();
       resetCaptchaRef.current = () => {};
     };
   }, [recaptchaSiteKey]);
