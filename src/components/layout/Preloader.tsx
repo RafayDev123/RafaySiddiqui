@@ -12,7 +12,7 @@ export function Preloader() {
     if (reduced) return;
     let raf: number;
     const start = performance.now();
-    const duration = 700;
+    const duration = 350;
     const tick = (now: number) => {
       const elapsed = now - start;
       const pct = Math.min(100, Math.round((elapsed / duration) * 100));

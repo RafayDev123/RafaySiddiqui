@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { Suspense, lazy, useEffect, useState } from "react";
 import { Routes, Route, useLocation } from "react-router-dom";
 import { ThemeProvider } from "@/lib/ThemeContext";
 import { MotionProvider } from "@/lib/MotionPreferenceContext";
@@ -9,11 +9,18 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { ScrollProgress } from "@/components/layout/ScrollProgress";
 import { CustomCursor } from "@/components/layout/CustomCursor";
-import { CommandPalette } from "@/components/layout/CommandPalette";
 import Home from "@/pages/Home";
-import Work from "@/pages/Work";
-import WorkDetail from "@/pages/WorkDetail";
-import NotFound from "@/pages/NotFound";
+
+// Secondary routes and the command palette load on demand so the home
+// page's initial bundle stays lean.
+const Work = lazy(() => import("@/pages/Work"));
+const WorkDetail = lazy(() => import("@/pages/WorkDetail"));
+const NotFound = lazy(() => import("@/pages/NotFound"));
+const CommandPalette = lazy(() =>
+  import("@/components/layout/CommandPalette").then((m) => ({
+    default: m.CommandPalette,
+  })),
+);
 
 function AppShell() {
   const [paletteOpen, setPaletteOpen] = useState(false);
@@ -64,10 +71,14 @@ function AppShell() {
       <ScrollManager />
       <CustomCursor />
       <Navbar onOpenPalette={() => setPaletteOpen(true)} />
-      <CommandPalette
-        open={paletteOpen}
-        onClose={() => setPaletteOpen(false)}
-      />
+      {paletteOpen && (
+        <Suspense fallback={null}>
+          <CommandPalette
+            open={paletteOpen}
+            onClose={() => setPaletteOpen(false)}
+          />
+        </Suspense>
+      )}
 
       {konami && (
         <div
@@ -78,12 +89,14 @@ function AppShell() {
         </div>
       )}
 
-      <Routes location={location}>
-        <Route path="/" element={<Home />} />
-        <Route path="/work" element={<Work />} />
-        <Route path="/work/:slug" element={<WorkDetail />} />
-        <Route path="*" element={<NotFound />} />
-      </Routes>
+      <Suspense fallback={<main id="main" className="min-h-screen" />}>
+        <Routes location={location}>
+          <Route path="/" element={<Home />} />
+          <Route path="/work" element={<Work />} />
+          <Route path="/work/:slug" element={<WorkDetail />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </Suspense>
 
       <Footer />
     </div>
