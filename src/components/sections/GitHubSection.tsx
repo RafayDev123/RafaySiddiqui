@@ -112,7 +112,7 @@ export function GitHubSection() {
 
         <div className="mt-12">
           {status === "loading" && (
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3" aria-label="Loading repositories">
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3" role="status" aria-label="Loading repositories">
               {Array.from({ length: 3 }).map((_, i) => (
                 <div key={i} className="h-32 animate-pulse rounded-xl border border-[var(--border)] bg-[var(--surface)]" />
               ))}
