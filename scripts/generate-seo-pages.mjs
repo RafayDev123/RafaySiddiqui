@@ -73,6 +73,30 @@ function setMeta(html, attribute, key, content) {
   return updated;
 }
 
+// Static fallback inside #root: real heading, summary and contact links in
+// the server HTML so crawlers that do not run JavaScript still see the
+// page's H1, CTA and contact details. React replaces it on mount.
+function fallbackHtml(page) {
+  const heading =
+    page.path === "/"
+      ? "Rafay Siddiqui — Frontend & Web Developer"
+      : page.path === "/work"
+        ? "Selected Work — Rafay Siddiqui"
+        : page.title.replace(/ \| Rafay Siddiqui$/, "");
+  const esc = (v) =>
+    escapeAttribute(v).replaceAll("'", "&#39;");
+  return (
+    `<!--fallback:start--><main style="min-height:100vh;background:#0d0e0b;color:#f4f1e8;font-family:Inter,system-ui,sans-serif;padding:4rem 1.5rem;box-sizing:border-box">` +
+    `<p style="font-family:monospace;font-size:.8rem;letter-spacing:.15em;color:#c8f542;text-transform:uppercase">Hyderabad, Pakistan · Frontend Developer at Sidz Solution</p>` +
+    `<h1 style="font-size:2.5rem;line-height:1.1;margin:1rem 0">${esc(heading)}</h1>` +
+    `<p style="max-width:42rem;color:#a8a496;line-height:1.6">${esc(page.description)}</p>` +
+    `<p style="margin-top:2rem"><a href="/work" style="color:#0d0e0b;background:#c8f542;padding:.75rem 1.5rem;border-radius:999px;text-decoration:none;font-weight:600">View my work</a> ` +
+    `<a href="mailto:rafaysiddiqui713@gmail.com" style="color:#f4f1e8;padding:.75rem 1.5rem;border:1px solid rgba(244,241,232,.25);border-radius:999px;text-decoration:none">Email me</a></p>` +
+    `<p style="margin-top:2rem;color:#a8a496"><a href="/" style="color:#c8f542">Home</a> · <a href="https://github.com/RafayDev123" style="color:#c8f542">GitHub</a> · <a href="https://www.linkedin.com/in/muhmmadrafay/" style="color:#c8f542">LinkedIn</a> · <a href="mailto:rafaysiddiqui713@gmail.com" style="color:#c8f542">rafaysiddiqui713@gmail.com</a></p>` +
+    `</main><!--fallback:end-->`
+  );
+}
+
 function withPageMetadata(page, { indexable = true } = {}) {
   const title = escapeAttribute(page.title);
   let html = template.replace(
@@ -96,6 +120,12 @@ function withPageMetadata(page, { indexable = true } = {}) {
   html = setMeta(html, "name", "twitter:title", page.title);
   html = setMeta(html, "name", "twitter:description", page.description);
   html = html.replace(/\b(?:href|src)="\.\//g, (prefix) => prefix.replace("./", "/"));
+
+  const fallbackPattern = /<!--fallback:start-->[\s\S]*?<!--fallback:end-->/;
+  if (!fallbackPattern.test(html)) {
+    throw new Error("Static fallback markers missing from template");
+  }
+  html = html.replace(fallbackPattern, fallbackHtml(page));
 
   const canonicalPattern = /<link\b(?=[^>]*\brel="canonical")[^>]*>/gi;
   const canonicals = [...html.matchAll(canonicalPattern)];
