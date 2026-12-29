@@ -7,7 +7,7 @@ export const siteConfig = {
   role: "Frontend Developer",
   location: "Hyderabad, Pakistan",
   email: "rafaysiddiqui713@gmail.com",
-  phone: "03138345518",
+  phone: "+92 313 8345518",
   availability: "Available for freelance",
   headline: "Frontend and web developer building modern, AI-assisted web products.",
   subhead:
@@ -17,6 +17,7 @@ export const siteConfig = {
     github: "https://github.com/RafayDev123/",
     linkedin: "https://www.linkedin.com/in/muhmmadrafay/",
     email: "mailto:rafaysiddiqui713@gmail.com",
+    phone: "tel:+923138345518",
     whatsapp: "https://wa.me/923138345518",
   },
   // No resume file has been supplied yet — keep this as an editable placeholder.

@@ -92,7 +92,7 @@ function fallbackHtml(page) {
     `<p style="max-width:42rem;color:#a8a496;line-height:1.6">${esc(page.description)}</p>` +
     `<p style="margin-top:2rem"><a href="/work" style="color:#0d0e0b;background:#c8f542;padding:.75rem 1.5rem;border-radius:999px;text-decoration:none;font-weight:600">View my work</a> ` +
     `<a href="mailto:rafaysiddiqui713@gmail.com" style="color:#f4f1e8;padding:.75rem 1.5rem;border:1px solid rgba(244,241,232,.25);border-radius:999px;text-decoration:none">Email me</a></p>` +
-    `<p style="margin-top:2rem;color:#a8a496"><a href="/" style="color:#c8f542">Home</a> · <a href="https://github.com/RafayDev123" style="color:#c8f542">GitHub</a> · <a href="https://www.linkedin.com/in/muhmmadrafay/" style="color:#c8f542">LinkedIn</a> · <a href="mailto:rafaysiddiqui713@gmail.com" style="color:#c8f542">rafaysiddiqui713@gmail.com</a></p>` +
+    `<p style="margin-top:2rem;color:#a8a496"><a href="/" style="color:#c8f542">Home</a> · <a href="https://github.com/RafayDev123" style="color:#c8f542">GitHub</a> · <a href="https://www.linkedin.com/in/muhmmadrafay/" style="color:#c8f542">LinkedIn</a> · <a href="mailto:rafaysiddiqui713@gmail.com" style="color:#c8f542">rafaysiddiqui713@gmail.com</a> · <a href="tel:+923138345518" style="color:#c8f542">+92 313 8345518</a></p>` +
     `</main><!--fallback:end-->`
   );
 }

@@ -1,5 +1,5 @@
 // import { useRef, useState, type FormEvent } from "react";
-// import { ArrowUpRight, CheckCircle2, Mail } from "lucide-react";
+// import { ArrowUpRight, CheckCircle2, Mail, Phone } from "lucide-react";
 // import ReCAPTCHA from "react-google-recaptcha";
 // import { Container } from "@/components/ui/Container";
 // import { GitHubIcon, LinkedInIcon } from "@/components/icons";
@@ -298,7 +298,7 @@
 
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { ArrowUpRight, CheckCircle2, Mail } from "lucide-react";
+import { ArrowUpRight, CheckCircle2, Mail, Phone } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { GitHubIcon, LinkedInIcon } from "@/components/icons";
 import { siteConfig } from "@/data/site";
@@ -586,6 +586,14 @@ export function Contact() {
               >
                 <Mail className="h-4 w-4 shrink-0 text-[var(--text-faint)]" aria-hidden />
                 <span className="min-w-0 truncate">{siteConfig.email}</span>
+                <ArrowUpRight className="ml-auto h-4 w-4 shrink-0 text-[var(--text-faint)] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden />
+              </a>
+              <a
+                href={siteConfig.social.phone}
+                className="group flex items-center gap-3 rounded-lg border border-[var(--border)] px-4 py-3.5 text-sm text-[var(--text)] transition-colors hover:border-[var(--accent)]"
+              >
+                <Phone className="h-4 w-4 shrink-0 text-[var(--text-faint)]" aria-hidden />
+                <span className="min-w-0 truncate">Call {siteConfig.phone}</span>
                 <ArrowUpRight className="ml-auto h-4 w-4 shrink-0 text-[var(--text-faint)] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden />
               </a>
               <a

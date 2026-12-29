@@ -84,9 +84,7 @@ export function Footer() {
               </li>
               <li>
                 <a
-                  href={siteConfig.social.whatsapp}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href={siteConfig.social.phone}
                   className="inline-flex items-center gap-2 text-sm text-[var(--text-muted)] hover:text-[var(--text)]"
                 >
                   <Phone className="h-4 w-4" aria-hidden /> Call {siteConfig.phone}
