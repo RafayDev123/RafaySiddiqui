@@ -68,7 +68,7 @@ export function Navbar({ onOpenPalette }: { onOpenPalette: () => void }) {
           <Link
             to="/"
             className="font-display text-lg font-medium tracking-tight text-[var(--text)]"
-            aria-label="Rafay Siddiqui — home"
+            aria-label="RS. Rafay Siddiqui — home"
           >
             RS<span className="text-[var(--accent)]">.</span>
           </Link>
@@ -97,7 +97,7 @@ export function Navbar({ onOpenPalette }: { onOpenPalette: () => void }) {
             <button
               onClick={onOpenPalette}
               className="flex items-center gap-1.5 rounded-full border border-[var(--border)] px-3 py-1.5 font-mono text-xs text-[var(--text-faint)] transition-colors hover:border-[var(--accent)] hover:text-[var(--text)]"
-              aria-label="Open command palette"
+              aria-label={`${isMac ? "⌘K" : "Ctrl K"} — Open command palette`}
             >
               <Command className="h-3.5 w-3.5" aria-hidden />
               {isMac ? "⌘K" : "Ctrl K"}

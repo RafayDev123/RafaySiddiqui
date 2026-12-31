@@ -108,7 +108,6 @@ export function SelectedWork() {
                 to={`/work/${project.slug}`}
                 data-cursor="view"
                 className="group block"
-                aria-label={`${project.title} — explore project`}
               >
                 <div className="overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)]">
                   {project.image && (

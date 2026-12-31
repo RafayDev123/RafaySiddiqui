@@ -15,7 +15,6 @@ function ReelCard({ project }: { project: Project }) {
       to={`/work/${project.slug}`}
       data-cursor="view"
       className="group block"
-      aria-label={`${project.title} — view case study`}
     >
       <div
         data-reel-img
